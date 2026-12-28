@@ -1,0 +1,89 @@
+/* Active only when the fix is enabled */
+html[data-yt-volfix="on"] .ytp-volume-panel,
+html[data-yt-volfix="on"] .ytp-volume-slider {
+  touch-action: none !important;
+}
+
+/* Hide YouTube's buggy left + ::before + drop-shadow handle without collapsing layout */
+html[data-yt-volfix="on"] .ytp-volume-slider-handle {
+  opacity: 0 !important;
+  filter: none !important;
+  pointer-events: none !important;
+  transition: none !important;
+}
+
+/* Pixel-identical YouTube slider mirror rendered purely with GPU transforms */
+.yt-volfix-mirror {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  contain: layout style;
+}
+
+html[data-yt-volfix="off"] .yt-volfix-mirror {
+  display: none !important;
+}
+
+.yt-volfix-rail {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1.5px;
+  overflow: hidden;
+}
+
+.yt-volfix-fill {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform-origin: left center;
+  transform: scaleX(1) translateZ(0);
+  will-change: transform;
+}
+
+.yt-volfix-knob {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.7);
+  transform: translate3d(0px, 0, 0);
+  will-change: transform;
+}
+
+/* Fullscreen / big-mode sizing to match YouTube exactly */
+.ytp-big-mode .yt-volfix-rail {
+  height: 4px;
+  border-radius: 2px;
+}
+
+.ytp-big-mode .yt-volfix-knob {
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+}
+
+/* Keep volume panel expanded during drag */
+html[data-yt-volfix="on"].yt-volfix-dragging .ytp-volume-panel,
+html[data-yt-volfix="on"] .yt-volfix-dragging .ytp-volume-panel {
+  width: 52px !important;
+  opacity: 1 !important;
+  transition: none !important;
+}
+
+html[data-yt-volfix="on"].yt-volfix-dragging .ytp-big-mode .ytp-volume-panel,
+html[data-yt-volfix="on"] .ytp-big-mode.yt-volfix-dragging .ytp-volume-panel {
+  width: 78px !important;
+}
+
+html[data-yt-volfix="on"].yt-volfix-dragging .ytp-chrome-bottom,
+html[data-yt-volfix="on"] .yt-volfix-dragging .ytp-chrome-bottom {
+  opacity: 1 !important;
+}
