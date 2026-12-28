@@ -39,7 +39,7 @@
     body {
       margin: 0;
       padding: 14px;
-      width: 260px;
+      width: 280px;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -54,10 +54,23 @@
       margin-bottom: 10px;
     }
 
+    .title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
+    }
+
     .title {
       font-size: 14px;
       font-weight: 600;
       letter-spacing: -0.01em;
+    }
+
+    .version-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
     }
 
     .badge {
@@ -89,8 +102,25 @@
       padding: 10px 12px;
     }
 
+    .row + .row {
+      border-top: 1px solid var(--border);
+    }
+
+    .row-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
     .row-title {
       font-weight: 500;
+    }
+
+    .row-sub {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.3;
     }
 
     .switch {
@@ -137,6 +167,28 @@
       transform: translateX(16px);
     }
 
+    .star-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .star-btn:hover {
+      background: var(--off-bg);
+    }
+
     .note {
       font-size: 11px;
       color: var(--muted);
@@ -146,19 +198,43 @@
 </head>
 <body>
   <div class="header">
-    <div class="title">YouTube Volume Fix</div>
+    <div class="title-wrap">
+      <div class="title">YouTube Volume Fix</div>
+      <span id="versionTag" class="version-tag"></span>
+    </div>
     <div id="statusBadge" class="badge">On</div>
   </div>
 
   <div class="card">
     <div class="row">
-      <span class="row-title">Enable fix</span>
-      <label class="switch" aria-label="Enable fix">
+      <div class="row-text">
+        <span class="row-title">Volume slider fix</span>
+        <span class="row-sub">Fixes Safari slider repaint glitch</span>
+      </div>
+      <label class="switch" aria-label="Volume slider fix">
         <input type="checkbox" id="enabled" checked />
         <span class="slider"></span>
       </label>
     </div>
+    <div class="row">
+      <div class="row-text">
+        <span class="row-title">Safari lag &amp; scroll fix</span>
+        <span class="row-sub">Removes blur/ambient drain &amp; scroll thrash</span>
+      </div>
+      <label class="switch" aria-label="Safari lag and scroll fix">
+        <input type="checkbox" id="perfFixEnabled" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
   </div>
+
+  <a
+    id="starRepoLink"
+    class="star-btn"
+    href="https://github.com/oceanondawave/yt-safari-volume-fix"
+    target="_blank"
+    rel="noopener noreferrer"
+  >★ Star on GitHub</a>
 
   <div class="note">
     Turn off here or in <strong>Safari › Settings › Extensions</strong> once a macOS update fixes this.

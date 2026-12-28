@@ -87,3 +87,194 @@ html[data-yt-volfix="on"].yt-volfix-dragging .ytp-chrome-bottom,
 html[data-yt-volfix="on"] .yt-volfix-dragging .ytp-chrome-bottom {
   opacity: 1 !important;
 }
+
+/* Safari YouTube lag & scroll fix */
+html[data-yt-perffix="on"] {
+  --yt-volfix-solid-bg: #ffffff;
+  --yt-volfix-menu-bg: #ffffff;
+}
+
+html[data-yt-perffix="on"][dark] {
+  --yt-volfix-solid-bg: #0f0f0f;
+  --yt-volfix-menu-bg: #282828;
+}
+
+html[data-yt-perffix="on"] #frosted-glass,
+html[data-yt-perffix="on"] #frosted-glass.ytd-app,
+html[data-yt-perffix="on"] #frosted-glass.with-chipbar.ytd-app,
+html[data-yt-perffix="on"] ytd-masthead #background.ytd-masthead,
+html[data-yt-perffix="on"] ytd-masthead[frosted-glass-mode] #background.ytd-masthead,
+html[data-yt-perffix="on"] #chips-wrapper.ytd-feed-filter-chip-bar-renderer,
+html[data-yt-perffix="on"] ytd-feed-filter-chip-bar-renderer[frosted-glass-mode=with-chipbar] #chips-wrapper.ytd-feed-filter-chip-bar-renderer,
+html[data-yt-perffix="on"] ytd-feed-filter-chip-bar-renderer[frosted-glass-mode=with-chipbar] #left-arrow-button.ytd-feed-filter-chip-bar-renderer,
+html[data-yt-perffix="on"] ytd-feed-filter-chip-bar-renderer[frosted-glass-mode=with-chipbar] #right-arrow-button.ytd-feed-filter-chip-bar-renderer {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: var(--yt-volfix-solid-bg) !important;
+}
+
+html[data-yt-perffix="on"] ytd-masthead[dark] #background.ytd-masthead,
+html[data-yt-perffix="on"] ytd-masthead[theater] #background.ytd-masthead {
+  background: #0f0f0f !important;
+}
+
+html[data-yt-perffix="on"] ytd-multi-page-menu-renderer,
+html[data-yt-perffix="on"] ytd-menu-popup-renderer,
+html[data-yt-perffix="on"] ytd-engagement-panel-section-list-renderer[dropdown],
+html[data-yt-perffix="on"] .ytSheetViewModelContextual {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: var(--yt-volfix-menu-bg) !important;
+}
+
+html[data-yt-perffix="on"] .ytBadgeShapeThumbnailBadgeRedesign {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: rgba(0, 0, 0, 0.78) !important;
+}
+
+html[data-yt-perffix="on"] ytd-masthead,
+html[data-yt-perffix="on"] #masthead-container,
+html[data-yt-perffix="on"] ytd-popup-container tp-yt-iron-dropdown,
+html[data-yt-perffix="on"] tp-yt-paper-dialog,
+html[data-yt-perffix="on"] ytd-menu-popup-renderer,
+html[data-yt-perffix="on"] yt-sheet-view-model,
+html[data-yt-perffix="on"] .ytp-chrome-bottom,
+html[data-yt-perffix="on"] .ytp-chrome-controls .ytp-button,
+html[data-yt-perffix="on"] .ytp-time-display,
+html[data-yt-perffix="on"] .ytp-volume-area,
+html[data-yt-perffix="on"] .ytp-left-controls,
+html[data-yt-perffix="on"] .ytp-right-controls,
+html[data-yt-perffix="on"] .ytp-tooltip,
+html[data-yt-perffix="on"] .ytp-bezel,
+html[data-yt-perffix="on"] .ytp-chapter-hover-container,
+html[data-yt-perffix="on"] .ytTooltipContainerPlayerTooltipContentBlurred,
+html[data-yt-perffix="on"] .ytSpecButtonShapeNextEnableBackdropFilterExperiment,
+html[data-yt-perffix="on"] .ytPlayerOverlayVideoDetailsRendererFrostedGlass,
+html[data-yt-perffix="on"] .ytInlinePlayerControlsTopRightControlsRedesign .ytInlinePlayerControlsTopRightControlsCircleButton,
+html[data-yt-perffix="on"] .ytdFeedCustomizationFormViewModelHost::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-yt-perffix="on"] .ytp-popup,
+html[data-yt-perffix="on"] .ytp-settings-menu,
+html[data-yt-perffix="on"] .ytp-panel {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: rgba(28, 28, 28, 0.92) !important;
+}
+
+html[data-yt-perffix="on"] #frosted-glass.with-chipbar.ytd-app,
+html[data-yt-perffix="on"] #masthead-container.ytd-app,
+html[data-yt-perffix="on"] ytd-mini-guide-renderer,
+html[data-yt-perffix="on"] #header.ytd-engagement-panel-title-header-renderer {
+  transform: translateZ(0);
+}
+
+html[data-yt-perffix="on"] .ytThumbnailViewModelHighlightEffect {
+  box-shadow: none !important;
+}
+
+/* Remove invisible ripple nodes from WebKit paint & hit-test walker (keep .ytSpecTouchFeedbackShapeHoverEffect for rounded hover highlights) */
+html[data-yt-perffix="on"] .fill.yt-interaction,
+html[data-yt-perffix="on"] .stroke.yt-interaction,
+html[data-yt-perffix="on"] .ytSpecTouchFeedbackShapeFill,
+html[data-yt-perffix="on"] .ytSpecTouchFeedbackShapeStroke {
+  display: none !important;
+}
+
+/* Collapse will-change GPU layer explosion */
+html[data-yt-perffix="on"] .fill.yt-interaction,
+html[data-yt-perffix="on"] .stroke.yt-interaction,
+html[data-yt-perffix="on"] .ytSpecTouchFeedbackShapeFill,
+html[data-yt-perffix="on"] .ytSpecTouchFeedbackShapeStroke,
+html[data-yt-perffix="on"] .ytSpecTouchFeedbackShapeHoverEffect,
+html[data-yt-perffix="on"] #chips.ytd-feed-filter-chip-bar-renderer,
+html[data-yt-perffix="on"] #chips.yt-chip-cloud-renderer,
+html[data-yt-perffix="on"] #items.yt-horizontal-list-renderer,
+html[data-yt-perffix="on"] #left-arrow.yt-horizontal-list-renderer,
+html[data-yt-perffix="on"] #right-arrow.yt-horizontal-list-renderer,
+html[data-yt-perffix="on"] ytd-rich-shelf-renderer[has-chevron-buttons] #contents.ytd-rich-shelf-renderer,
+html[data-yt-perffix="on"] ytd-thumbnail-overlay-toggle-button-renderer[use-expandable-tooltip] #label.ytd-thumbnail-overlay-toggle-button-renderer,
+html[data-yt-perffix="on"] tp-yt-app-header::before {
+  will-change: auto !important;
+}
+
+/* Hide 2026 radial blur-light overlays and strip thumbnail background blur */
+html[data-yt-perffix="on"] .ytLightTouchFeedbackShapeTouchLight,
+html[data-yt-perffix="on"] .ytLightTouchFeedbackShapeHoverLight,
+html[data-yt-perffix="on"] .contribYtLightShapeStaticWashLight,
+html[data-yt-perffix="on"] .contribYtLightShapeDynamicWashLight {
+  display: none !important;
+}
+
+html[data-yt-perffix="on"] .ytThumbnailViewModelBlurredImage,
+html[data-yt-perffix="on"] .ytdPlaylistCustomThumbnailRendererBlurredImage {
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
+/* Hide Ambient Mode / Cinematics layers */
+html[data-yt-perffix="on"] #cinematics,
+html[data-yt-perffix="on"] #cinematics-container,
+html[data-yt-perffix="on"] ytd-watch-flexy #cinematics,
+html[data-yt-perffix="on"] .ytp-cinematics-canvas {
+  display: none !important;
+}
+
+html[data-yt-perffix="on"] .ytThumbnailViewModelHost,
+html[data-yt-perffix="on"] ytd-thumbnail,
+html[data-yt-perffix="on"] #author-thumbnail.ytd-comment-view-model,
+html[data-yt-perffix="on"] yt-avatar-shape {
+  contain: layout style paint;
+}
+
+/* CSS containment for heavy repeated renderers (avoid paint containment on cards so -12px rounded hover highlights are never clipped) */
+html[data-yt-perffix="on"] ytd-rich-item-renderer,
+html[data-yt-perffix="on"] ytd-video-renderer,
+html[data-yt-perffix="on"] ytd-compact-video-renderer,
+html[data-yt-perffix="on"] ytd-playlist-video-renderer,
+html[data-yt-perffix="on"] ytd-grid-video-renderer,
+html[data-yt-perffix="on"] ytd-reel-item-renderer,
+html[data-yt-perffix="on"] yt-lockup-view-model,
+html[data-yt-perffix="on"] ytd-rich-section-renderer {
+  contain: layout style;
+}
+
+html[data-yt-perffix="on"] ytd-comment-view-model,
+html[data-yt-perffix="on"] ytd-comment-replies-renderer,
+html[data-yt-perffix="on"] ytd-comment-action-buttons-renderer,
+html[data-yt-perffix="on"] ytd-backstage-post-thread-renderer {
+  contain: layout style;
+}
+
+html[data-yt-perffix="on"] ytd-comment-thread-renderer {
+  contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
+}
+
+html[data-yt-perffix="on"] ytd-comment-replies-renderer ytd-comment-view-model,
+html[data-yt-perffix="on"] ytd-playlist-panel-video-renderer,
+html[data-yt-perffix="on"] ytd-transcript-segment-renderer {
+  contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
+}
+
+/* Disable unnecessary ripple/thumbnail transitions */
+html[data-yt-perffix="on"] yt-interaction,
+html[data-yt-perffix="on"] .yt-spec-touch-feedback-shape__stroke,
+html[data-yt-perffix="on"] .yt-spec-touch-feedback-shape__fill,
+html[data-yt-perffix="on"] .ytSpecTouchFeedbackShapeFill,
+html[data-yt-perffix="on"] .ytSpecTouchFeedbackShapeStroke,
+html[data-yt-perffix="on"] .ytSpecTouchFeedbackShapeHoverEffect,
+html[data-yt-perffix="on"] ytd-thumbnail img,
+html[data-yt-perffix="on"] yt-image img,
+html[data-yt-perffix="on"] img.ytCoreImageHost,
+html[data-yt-perffix="on"] yt-thumbnail-view-model img,
+html[data-yt-perffix="on"] yt-avatar-shape img {
+  transition: none !important;
+  animation: none !important;
+}

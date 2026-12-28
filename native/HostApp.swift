@@ -5,6 +5,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var window: NSWindow?
     private let statusLabel = NSTextField(labelWithString: "Checking extension status...")
     private let extensionID = "local.minhocean.ytvolumefix.Extension"
+    private let repoURL = "https://github.com/oceanondawave/yt-safari-volume-fix"
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         buildMenu()
@@ -32,7 +33,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func buildWindow() {
         let win = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 460, height: 260),
+            contentRect: NSRect(x: 0, y: 0, width: 500, height: 260),
             styleMask: [.titled, .closable, .miniaturizable],
             backing: .buffered,
             defer: false
@@ -75,10 +76,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         openPrefsBtn.bezelStyle = .rounded
         openPrefsBtn.keyEquivalent = "\r"
 
+        let starBtn = NSButton(title: "★ Star on GitHub", target: self, action: #selector(openGitHubRepo))
+        starBtn.bezelStyle = .rounded
+
         let quitBtn = NSButton(title: "Quit", target: self, action: #selector(quitApp))
         quitBtn.bezelStyle = .rounded
 
         buttonRow.addArrangedSubview(openPrefsBtn)
+        buttonRow.addArrangedSubview(starBtn)
         buttonRow.addArrangedSubview(quitBtn)
 
         stack.addArrangedSubview(title)
@@ -91,7 +96,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             stack.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 24),
             stack.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -24),
             stack.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 22),
-            instructions.widthAnchor.constraint(equalToConstant: 412),
+            instructions.widthAnchor.constraint(equalToConstant: 452),
         ])
 
         win.contentView = contentView
@@ -131,6 +136,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 }
                 self?.refreshExtensionState()
             }
+        }
+    }
+
+    @objc private func openGitHubRepo() {
+        if let url = URL(string: repoURL) {
+            NSWorkspace.shared.open(url)
         }
     }
 

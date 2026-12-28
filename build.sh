@@ -5,17 +5,41 @@ ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
 NATIVE_DIR="$ROOT_DIR/native"
 EXT_SRC_DIR="$ROOT_DIR/extension"
 APP_NAME="YouTube Volume Fix"
-APP_PATH="/Applications/${APP_NAME}.app"
+APP_PATH="${APP_PATH:-/Applications/${APP_NAME}.app}"
 EXT_NAME="YouTube Volume Fix Extension"
 EXT_PATH="${APP_PATH}/Contents/PlugIns/${EXT_NAME}.appex"
 HOST_BUNDLE_ID="local.minhocean.ytvolumefix"
 EXT_BUNDLE_ID="local.minhocean.ytvolumefix.Extension"
-SIGN_ID="C9F63CB7B8E0B70212506A66969010677469D7FF"
 
-echo "==> Checking JS syntax"
-node --check "$EXT_SRC_DIR/page-fix.js"
-node --check "$EXT_SRC_DIR/content.js"
-node --check "$EXT_SRC_DIR/popup.js"
+if [ -z "${SIGN_ID:-}" ]; then
+  IDENTITIES="$(security find-identity -v -p codesigning 2>/dev/null || true)"
+  SIGN_ID="$(echo "$IDENTITIES" | awk '/Developer ID Application:/ {print $2; exit}')"
+  if [ -z "$SIGN_ID" ]; then
+    SIGN_ID="$(echo "$IDENTITIES" | awk '/Apple Development:/ {print $2; exit}')"
+  fi
+  if [ -z "$SIGN_ID" ]; then
+    SIGN_ID="-"
+    echo "==> Warning: No Apple signing certificate found; falling back to ad-hoc signing (-)"
+  else
+    echo "==> Using signing identity: $SIGN_ID"
+  fi
+fi
+
+CODESIGN_FLAGS=(--force --sign "$SIGN_ID")
+if [ "${NOTARIZE:-0}" = "1" ] || security find-identity -v -p codesigning 2>/dev/null | grep -F "$SIGN_ID" | grep -q "Developer ID Application:"; then
+  CODESIGN_FLAGS+=(--options runtime --timestamp)
+else
+  CODESIGN_FLAGS+=(--timestamp=none)
+fi
+
+if command -v node >/dev/null 2>&1; then
+  echo "==> Checking JS syntax"
+  node --check "$EXT_SRC_DIR/page-fix.js"
+  node --check "$EXT_SRC_DIR/content.js"
+  node --check "$EXT_SRC_DIR/popup.js"
+else
+  echo "==> Skipping JS syntax check (node not installed)"
+fi
 
 echo "==> Stopping existing app if running"
 osascript -e 'tell application "YouTube Volume Fix" to quit' >/dev/null 2>&1 || true
@@ -85,9 +109,9 @@ cat > "$APP_PATH/Contents/Info.plist" <<PLIST
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
-  <string>1.0.0</string>
+  <string>1.3.0</string>
   <key>CFBundleVersion</key>
-  <string>1</string>
+  <string>11</string>
   <key>LSMinimumSystemVersion</key>
   <string>13.0</string>
   <key>NSHighResolutionCapable</key>
@@ -116,9 +140,9 @@ cat > "$EXT_PATH/Contents/Info.plist" <<PLIST
   <key>CFBundlePackageType</key>
   <string>XPC!</string>
   <key>CFBundleShortVersionString</key>
-  <string>1.0.0</string>
+  <string>1.3.0</string>
   <key>CFBundleVersion</key>
-  <string>1</string>
+  <string>11</string>
   <key>LSMinimumSystemVersion</key>
   <string>13.0</string>
   <key>NSExtension</key>
@@ -136,8 +160,8 @@ echo "==> Copying web extension resources"
 cp -R "$EXT_SRC_DIR"/* "$EXT_PATH/Contents/Resources/"
 
 echo "==> Signing extension and host app"
-codesign --force --sign "$SIGN_ID" --entitlements "$NATIVE_DIR/ext.entitlements" --timestamp=none "$EXT_PATH"
-codesign --force --sign "$SIGN_ID" --entitlements "$NATIVE_DIR/app.entitlements" --timestamp=none "$APP_PATH"
+codesign "${CODESIGN_FLAGS[@]}" --entitlements "$NATIVE_DIR/ext.entitlements" "$EXT_PATH"
+codesign "${CODESIGN_FLAGS[@]}" --entitlements "$NATIVE_DIR/app.entitlements" "$APP_PATH"
 
 echo "==> Verifying signature"
 codesign --verify --deep --strict "$APP_PATH"
